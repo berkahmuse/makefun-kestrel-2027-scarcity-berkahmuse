@@ -9,7 +9,15 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Enforce the 1-200 character, single-line entry gate."""
+    if not 1 <= len(line) <= 200 or "\n" in line or not line.strip():
+        raise ValueError("entry must be one line of 1-200 characters")
+    return line
+
+
 def main() -> None:
+    validate(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE)
